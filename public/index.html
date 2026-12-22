@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>SwitchDev APK</title>
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
   <style>
     :root {
       color-scheme: light dark;
@@ -45,6 +46,15 @@
     }
     header {
       padding: 8px 0 4px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand-mark {
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
+      border-radius: 13px;
     }
     h1 {
       margin: 0;
@@ -130,8 +140,11 @@
 <body>
   <main>
     <header>
-      <h1>SwitchDev</h1>
-      <p class="sub">Android quick switcher for Developer Mode, USB Debugging, and related toggles.</p>
+      <img class="brand-mark" src="/logo.svg" width="52" height="52" alt="SwitchDev logo" />
+      <div>
+        <h1>SwitchDev</h1>
+        <p class="sub">Android quick switcher for Developer Mode, USB Debugging, and related toggles.</p>
+      </div>
     </header>
 
     <section aria-labelledby="dl-title">

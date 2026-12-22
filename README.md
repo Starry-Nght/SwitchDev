@@ -1,3 +1,5 @@
+<img src="public/logo.svg" width="64" height="64" alt="SwitchDev logo" />
+
 # SwitchDev
 
 Android APK (Kotlin, Jetpack Compose, Material 3) for quick-switching Developer Mode and USB Debugging.
