@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DevMode Switch</string>
+    <string name="tile_label">Dev Mode</string>
+    <string name="status_on">ON</string>
+    <string name="status_off">OFF</string>
+    <string name="status_no_perm">No Permission</string>
+    <string name="shortcut_toggle_dev_short">Toggle Dev</string>
+    <string name="shortcut_toggle_dev_long">Toggle Dev Mode</string>
+    <string name="shortcut_toggle_usb_short">Toggle USB</string>
+    <string name="shortcut_toggle_usb_long">Toggle USB Debugging</string>
+    <string name="shortcut_open_dev_short">Dev Settings</string>
+    <string name="shortcut_open_dev_long">Open Dev Settings</string>
+</resources>

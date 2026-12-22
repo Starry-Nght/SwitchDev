@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SwitchDev APK</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f8f7;
+      --surface: #ffffff;
+      --surface-alt: #e9efec;
+      --border: #d0dbd6;
+      --text: #10201b;
+      --muted: #455a53;
+      --accent: #0f6b5b;
+      --accent-text: #ffffff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1715;
+        --surface: #16211e;
+        --surface-alt: #1f2e2a;
+        --border: #2c403a;
+        --text: #e7f0ec;
+        --muted: #9eb3ab;
+        --accent: #6ed8c0;
+        --accent-text: #00382e;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 16px 40px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    main {
+      max-width: 600px;
+      margin: 0 auto;
+      display: grid;
+      gap: 16px;
+    }
+    header {
+      padding: 8px 0 4px;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(1.5rem, 4vw, 1.9rem);
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: grid;
+      gap: 12px;
+    }
+    h2 {
+      margin: 0;
+      font-size: 1rem;
+    }
+    p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font: inherit;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+    .btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    pre {
+      margin: 0;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    ul {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 6px;
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+    footer {
+      font-size: 0.82rem;
+      color: var(--muted);
+      padding-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>SwitchDev</h1>
+      <p class="sub">Android quick switcher for Developer Mode, USB Debugging, and related toggles.</p>
+    </header>
+
+    <section aria-labelledby="dl-title">
+      <h2 id="dl-title">Download APK</h2>
+      <p>Debug APK built from Kotlin, Jetpack Compose, and Material 3 (Android 7.0+, API 24+).</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/Starry-Nght/SwitchDev/releases/latest/download/app-debug.apk">Download APK</a>
+        <a class="btn" href="https://github.com/Starry-Nght/SwitchDev">View Source</a>
+      </div>
+    </section>
+
+    <section aria-labelledby="setup-title">
+      <h2 id="setup-title">One-time ADB setup</h2>
+      <p>Install the APK, connect over USB debugging, then run this command once:</p>
+      <pre id="adb-cmd">adb shell pm grant com.devmodeswitch android.permission.WRITE_SECURE_SETTINGS</pre>
+      <div class="actions">
+        <button class="btn" type="button" id="copy-btn">Copy command</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="features-title">
+      <h2 id="features-title">Included</h2>
+      <ul>
+        <li>Turns off Dev Options, USB Debugging, and Wireless Debugging together for banking apps.</li>
+        <li>Quick Settings tile, 1-tap home widget, and launcher app shortcuts.</li>
+        <li>USB Debugging, Show Taps, Stay Awake while charging, and Animator Duration Scale (1.0x / 0.5x / 0x).</li>
+        <li>Optional auto-off timer (15m / 30m / 60m) with countdown notification and Cancel action.</li>
+        <li>Shortcuts to Developer Options and Wireless Debugging (API 30+), plus Shizuku detection.</li>
+      </ul>
+    </section>
+
+    <footer>
+      No telemetry, no background polling service. Turning Developer Mode off also disconnects active USB ADB.
+    </footer>
+  </main>
+
+  <script>
+    const copyBtn = document.getElementById("copy-btn");
+    const cmdText = document.getElementById("adb-cmd").textContent.trim();
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(cmdText);
+        copyBtn.textContent = "Copied";
+        setTimeout(() => { copyBtn.textContent = "Copy command"; }, 2000);
+      } catch {
+        copyBtn.textContent = "Select text above";
+      }
+    });
+  </script>
+</body>
+</html>

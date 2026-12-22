@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="toggle_dev_mode"
+        android:enabled="true"
+        android:icon="@drawable/ic_dev_mode"
+        android:shortcutShortLabel="@string/shortcut_toggle_dev_short"
+        android:shortcutLongLabel="@string/shortcut_toggle_dev_long">
+        <intent
+            android:action="com.devmodeswitch.SHORTCUT_TOGGLE_DEV"
+            android:targetPackage="com.devmodeswitch"
+            android:targetClass="com.devmodeswitch.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="toggle_usb_debug"
+        android:enabled="true"
+        android:icon="@drawable/ic_usb"
+        android:shortcutShortLabel="@string/shortcut_toggle_usb_short"
+        android:shortcutLongLabel="@string/shortcut_toggle_usb_long">
+        <intent
+            android:action="com.devmodeswitch.SHORTCUT_TOGGLE_USB"
+            android:targetPackage="com.devmodeswitch"
+            android:targetClass="com.devmodeswitch.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="open_dev_settings"
+        android:enabled="true"
+        android:icon="@drawable/ic_settings"
+        android:shortcutShortLabel="@string/shortcut_open_dev_short"
+        android:shortcutLongLabel="@string/shortcut_open_dev_long">
+        <intent
+            android:action="com.devmodeswitch.SHORTCUT_OPEN_DEV_SETTINGS"
+            android:targetPackage="com.devmodeswitch"
+            android:targetClass="com.devmodeswitch.MainActivity" />
+    </shortcut>
+</shortcuts>
